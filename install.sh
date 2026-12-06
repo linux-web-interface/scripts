@@ -295,4 +295,26 @@ else
     log "Peringatan: File start-all.sh tidak ditemukan. Layanan belum dinyalakan otomatis."
 fi
 
+
+# ==========================================
+# INSTALL LWI COMMAND
+# ==========================================
+
+log "Menginstal command LWI..."
+
+LWI_SOURCE="./scripts/lwi"
+LWI_TARGET="/usr/local/bin/lwi"
+
+if [[ -f "$LWI_SOURCE" ]]; then
+    cp "$LWI_SOURCE" "$LWI_TARGET"
+    chmod 755 "$LWI_TARGET"
+
+    log "Command LWI berhasil diinstal."
+    log "Lokasi: $LWI_TARGET"
+else
+    log "Peringatan: File $LWI_SOURCE tidak ditemukan."
+    log "Command LWI tidak diinstal."
+fi
+
+
 log "Instalasi selesai! Silakan akses dari browser Windows melalui: http://$NEW_HOSTNAME.local"

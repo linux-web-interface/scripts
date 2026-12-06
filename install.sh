@@ -286,13 +286,13 @@ ufw allow 80/tcp
 ufw allow 443/tcp
 ufw --force enable
 
-log "Menjalankan skrip start-all.sh untuk mengaktifkan semua layanan..."
-if [[ -f "./scripts/start-all.sh" ]]; then
-    bash ./scripts/start-all.sh
-elif [[ -f "./start-all.sh" ]]; then
-    bash ./start-all.sh
+log "Menjalankan skrip start.sh untuk mengaktifkan semua layanan..."
+if [[ -f "./scripts/start.sh" ]]; then
+    bash ./scripts/start.sh
+elif [[ -f "./start.sh" ]]; then
+    bash ./start.sh
 else
-    log "Peringatan: File start-all.sh tidak ditemukan. Layanan belum dinyalakan otomatis."
+    log "Peringatan: File start.sh tidak ditemukan. Layanan belum dinyalakan otomatis."
 fi
 
 

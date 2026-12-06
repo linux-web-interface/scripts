@@ -114,7 +114,8 @@ lwi status -h //untuk menampilkan bantuan
 
 Untuk memperbarui bagaian front-end dan/atau back-end Linux Web Interface
 
-```lwi update
+```
+lwi update
 ```
 
 ## Network Configuration

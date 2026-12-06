@@ -55,25 +55,25 @@ Sebelum menjalankan instalasi, pastikan tersedia:
 Jalankan perintah berikut melalui terminal Linux yang akan digunakan sebagai server:
 
 ```bash
-rm -rf /scripts && cd / && git clone https://github.com/linux-web-interface/scripts.git && chmod +x scripts/*.sh && chmod +x scripts/scripts/*.sh && cd ./scripts && ./install.sh
+rm -rf /opt/lwi && cd /opt && git clone https://github.com/linux-web-interface/scripts.git lwi && chmod +x lwi/*.sh && chmod +x lwi/scripts/*.sh && cd ./lwi && ./install.sh
 ```
 
 Perintah tersebut akan mengunduh repository, memberikan izin eksekusi pada script, dan menjalankan installer utama.
 
-> **Perhatian:** Perintah `rm -rf /scripts` akan menghapus direktori `/scripts` beserta seluruh isinya sebelum proses clone. Cadangkan perubahan lokal atau file penting terlebih dahulu.
+> **Perhatian:** Perintah `rm -rf /opt/lwi` akan menghapus direktori `/opt/lwi` beserta seluruh isinya sebelum proses clone. Cadangkan perubahan lokal atau file penting terlebih dahulu.
 
 ## Setup / Update Scripts
 
 Gunakan perintah berikut untuk mengambil ulang repository sebelum menjalankan instalasi atau konfigurasi:
 
 ```bash
-rm -rf /scripts && cd / && git clone https://github.com/linux-web-interface/scripts.git && chmod +x scripts/*.sh && chmod +x scripts/scripts/*.sh
+rm -rf /opt/lwi && cd /opt && git clone https://github.com/linux-web-interface/scripts.git lwi && chmod +x lwi/*.sh && chmod +x lwi/scripts/*.sh
 ```
 
 Setelah proses clone selesai, jalankan installer:
 
 ```bash
-cd /scripts
+cd /lwi
 ./install.sh
 ```
 

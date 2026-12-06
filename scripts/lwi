@@ -1,0 +1,25 @@
+#!/bin/bash
+
+SCRIPT_DIR="/opt/lwi/scripts"
+
+case "$1" in
+    start)
+        bash "$SCRIPT_DIR/start.sh"
+        ;;
+    stop)
+        bash "$SCRIPT_DIR/stop.sh"
+        ;;
+    restart)
+        bash "$SCRIPT_DIR/restart.sh"
+        ;;
+    status)
+        bash "$SCRIPT_DIR/status.sh"
+        ;;
+    update)
+        bash "$SCRIPT_DIR/update.sh"
+        ;;
+    *)
+        echo "Usage: lwi {start|stop|restart|status}"
+        exit 1
+        ;;
+esac

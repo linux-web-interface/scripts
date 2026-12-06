@@ -141,27 +141,17 @@ run_selected() {
 # HELP
 # ==========================================
 
-show_help() {
-    echo "LWI Service Manager"
-    echo
-    echo "Penggunaan:"
-    echo "  lwi restart [flags]"
-    echo
-    echo "Flags:"
-    echo "  -a       Restart Apache"
-    echo "  -b       Restart Backend Flask"
-    echo "  -s       Periksa dan jalankan Scanner"
-    echo "  -abs     Jalankan semua layanan"
-    echo "  -h       Tampilkan bantuan"
-    echo
-    echo "Contoh:"
-    echo "  lwi restart -a"
-    echo "  lwi restart -b"
-    echo "  lwi restart -s"
-    echo "  lwi restart -ab"
-    echo "  lwi restart -a -b"
-    echo "  lwi restart -abs"
-}
+echo "Penggunaan:"
+echo "  lwi restart [flags]"
+echo
+echo "Flags:"
+echo "  -a       Restart Apache"
+echo "  -b       Restart Backend Flask"
+echo "  -s       Periksa dan jalankan Scanner"
+echo "  -h       Tampilkan bantuan"
+echo
+echo "Tanpa flag:"
+echo "  lwi restart          Jalankan semua layanan"
 
 
 # ==========================================
@@ -173,49 +163,11 @@ BACKEND=false
 SCANNER=false
 
 if [[ $# -eq 0 ]]; then
-
-    echo "=================================="
-    echo "       LWI SERVICE MANAGER"
-    echo "=================================="
-    echo
-    echo "Pilih layanan yang ingin diproses:"
-    echo
-    echo "1. Apache (Frontend)"
-    echo "2. Backend Flask"
-    echo "3. Filesystem Scanner"
-    echo "4. Semua layanan"
-    echo "0. Batal"
-    echo
-
-    read -rp "Pilihan: " choice
-
-    case "$choice" in
-        1)
-            APACHE=true
-            ;;
-        2)
-            BACKEND=true
-            ;;
-        3)
-            SCANNER=true
-            ;;
-        4)
-            APACHE=true
-            BACKEND=true
-            SCANNER=true
-            ;;
-        0)
-            echo "[INFO] Operasi dibatalkan."
-            exit 0
-            ;;
-        *)
-            echo "[ERROR] Pilihan tidak valid."
-            exit 1
-            ;;
-    esac
-
+    # Tanpa flag = semua layanan
+    APACHE=true
+    BACKEND=true
+    SCANNER=true
 else
-
     for arg in "$@"; do
         case "$arg" in
             -h|--help)
@@ -224,6 +176,11 @@ else
                 ;;
             -*)
                 flags="${arg#-}"
+
+                if [[ -z "$flags" ]]; then
+                    echo "[ERROR] Flag kosong tidak valid."
+                    exit 1
+                fi
 
                 for ((i = 0; i < ${#flags}; i++)); do
                     case "${flags:$i:1}" in
@@ -247,12 +204,12 @@ else
                 ;;
             *)
                 echo "[ERROR] Argumen tidak valid: $arg"
+                echo
                 show_help
                 exit 1
                 ;;
         esac
     done
-
 fi
 
 

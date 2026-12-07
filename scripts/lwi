@@ -19,7 +19,7 @@ case "$1" in
         bash "$SCRIPT_DIR/update.sh"
         ;;
     *)
-        echo "Usage: lwi {start|stop|restart|status}"
+        echo "Usage: lwi {start|stop|restart|status|update}"
         exit 1
         ;;
 esac

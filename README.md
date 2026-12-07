@@ -52,6 +52,11 @@ Sebelum menjalankan instalasi, pastikan tersedia:
 
 ## Quick Setup
 
+```bash
+apt update && apt upgrade -y
+apt install git -y
+```
+
 Jalankan perintah berikut melalui terminal Linux yang akan digunakan sebagai server:
 
 ```bash

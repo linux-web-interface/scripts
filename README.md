@@ -85,36 +85,40 @@ cd /lwi
 ## Command LWI
 
 Untuk memulai layanan Linux Web Interface:
-```lwi start //untuk menjalankan semua layanan
-lwi start -a //untuk menjalankan Apache
-lwi start -b //untuk menjalankan Back-End Flask
-lwi start -s //untuk memeriksa dan menjalankan scanner
-lwi start -h //untuk menampilkan bantuan
+```bash
+lwi start #untuk menjalankan semua layanan
+lwi start -a #untuk menjalankan Apache
+lwi start -b #untuk menjalankan Back-End Flask
+lwi start -s #untuk memeriksa dan menjalankan scanner
+lwi start -h #untuk menampilkan bantuan
 ```
 
 Untuk menghentikan layanan Linux Web Interface:
-```lwi stop //untuk menghentikan semua layanan
-lwi stop -a //untuk menghentikan Apache
-lwi stop -b //untuk menghentikan Back-End Flask
-lwi stop -s //untuk menghentikan filesystem scanner
-lwi stop -h //untuk menampilkan bantuan
+```bash
+lwi stop #untuk menghentikan semua layanan
+lwi stop -a #untuk menghentikan Apache
+lwi stop -b #untuk menghentikan Back-End Flask
+lwi stop -s #untuk menghentikan filesystem scanner
+lwi stop -h #untuk menampilkan bantuan
 ```
 
 Untuk memulai ulang layanan Linux Web Interface:
-```lwi restart //menjalankan ulang semua layanan
-lwi restart -a //untuk menjalankan ulang Apache
-lwi restart -b //untuk menjalankan ulang Back-End Flask
-lwi restart -s //untuk memeriksa dan menjalankan ulang scanner
-lwi restart -h //untuk menampilkan bantuan
+```bash
+lwi restart #menjalankan ulang semua layanan
+lwi restart -a #untuk menjalankan ulang Apache
+lwi restart -b #untuk menjalankan ulang Back-End Flask
+lwi restart -s #untuk memeriksa dan menjalankan ulang scanner
+lwi restart -h #untuk menampilkan bantuan
 ```
 
 Untuk melihat status Linux Web Interface:
 
-```lwi status //untuk melihat semua status layanan
-lwi status -a //untuk melihat status Apache
-lwi status -b //untuk melihat status Back-End Flask
-lwi status -s //untuk melihat status filesystem scanner
-lwi status -h //untuk menampilkan bantuan
+```bash
+lwi status #untuk melihat semua status layanan
+lwi status -a #untuk melihat status Apache
+lwi status -b #untuk melihat status Back-End Flask
+lwi status -s #untuk melihat status filesystem scanner
+lwi status -h #untuk menampilkan bantuan
 ```
 
 Untuk memperbarui bagaian front-end dan/atau back-end Linux Web Interface
